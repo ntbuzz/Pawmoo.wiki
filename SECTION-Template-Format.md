@@ -1,4 +1,5 @@
 ■ Screen layout template (*. Tpl )   
+<pre>
  Section = { *** Tag section definition ***                                  
   @XXXXX => [ key => Value ] External template call, array is passed as a variable, call without arguments unless it is an associative array                  
                                           Names starting with a dot (.) Refer to the inline section name first, and if undefined, refer to an external file
@@ -61,14 +62,17 @@
       ... If the tab own processing at the time of switching is required, the template Tabset . Js read                                 
   ]
  }
+</pre>
  
   Use the switch section (? Symbol) to toggle the tag output depending on the particular variable or data.
+<pre>
   Switch section : =  
     ? <Judgment value> => [  
       '' => [ Section ] // Execute Section when <judgment value> is empty             
       '*' => [ Section ] // Execute Section when <judgment value> contains some value            
       <Comparison location> => [ Section ] // Execute Section when <judgment value> is equal to <comparison value>       
     ]
+</pre>
   If none of the judgment conditions are met, nothing is executed.
  
   . Tpl The View from rebuilding the array in, will be tag output by the section processing.
