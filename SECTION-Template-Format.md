@@ -67,7 +67,7 @@
   Use the switch section (? Symbol) to toggle the tag output depending on the particular variable or data.
 <pre>
   Switch section : =  
-    ?<Judgment value> => [  
+    ?"Judgment value" => [  
       '' => [ Section ] // Execute Section when <judgment value> is empty             
       '*' => [ Section ] // Execute Section when <judgment value> contains some value            
       <Comparison location> => [ Section ] // Execute Section when <judgment value> is equal to <comparison value>       
