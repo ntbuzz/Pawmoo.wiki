@@ -1,3 +1,5 @@
+# SECTION Template Format
+
 ■ Screen layout template (*. Tpl )   
 <pre>
  Section = { *** Tag section definition ***                                  
