@@ -72,7 +72,7 @@ $varname => Value                  Assigns a value to a local variable that is v
     ?"Judgment value" => [  
       '' => [ Section ] // Execute Section when <judgment value> is empty             
       '*' => [ Section ] // Execute Section when <judgment value> contains some value            
-      <Comparison location> => [ Section ] // Execute Section when <judgment value> is equal to <comparison value>       
+      (Compare String) => [ Section ] // Execute Section when <judgment value> is equal to <comparison value>       
     ]
 </pre>
   If none of the judgment conditions are met, nothing is executed.
