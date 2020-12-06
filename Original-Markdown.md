@@ -1,7 +1,7 @@
 You can use your own markdown notation with section templates and APIs.
 The basic syntax follows the general Markdown notation, but it is a unique extension of the table, code, form parts, etc.
 
-The markdown converted tag is a <div class = "easy_markdown"> ... </ div> block element.
+The markdown converted tag is a \<div class = "easy_markdown"\> ... \</div\> block element.
 
 To change the class name, specify the class name string in the second argument of the pseudo_markdown () function.
 
