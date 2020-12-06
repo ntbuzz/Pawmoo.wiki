@@ -49,9 +49,10 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
   Two blanks at the end of the line // Line break <br>
     Or one double-byte space.
 
-From here on, the following is a proprietary markdown syntax.
-
 ## Extended syntax
+  
+**From here on, the following is a proprietary markdown syntax.**
+
 ```
  |: Header standard |: <Header left justified |:> Header right justified |: = Header center | // Table (header row: TH)
  | Cell Standard |> Right Aligned | <Left Aligned | = Center | // Cell (Data Row: TD)
