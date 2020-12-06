@@ -55,8 +55,8 @@ Or one double-byte space.
 
 ### Table
 ```
-|: Header |:&lt; Left-justified |:&gt; Right-justified |:= Center |   // Table (header row: TH)
-| Data Cell|$gt; Right Aligned |%lt Left Aligned |= Center |          // Cell (Data Row: TD)
+|: Header   |:< Left-justified |:> Right-justified |:= Center |   // Table (header row: TH)
+| Data Cell |>  Right Aligned  |< Left Aligned     |= Center  |   // Cell (Data Row: TD)
 .Table class name                            // Class name to be added to the table class (md_tbl) (optional)
 ```
 Immediately after the attribute character in the table cell, ^, @ and. If you continue with, you can add multiple matrices (rowspan / colspan) and class name attributes.  
