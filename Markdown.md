@@ -71,28 +71,28 @@ Also, if you specify #numerical value, you can specify the column width (width) 
 ```
 ### Element
 ```
-.. Class name #ID {text}  // Class name, SPAN tag with ID name specified, class name, # ID name can be omitted. Space is required before and after.
-                             Use P tag with: in front of {} in text
-                             ..abc: {text} => <p class = "abc"> text </ p>
+..ClassName#ID{text}       // Class name, SPAN tag with ID name specified, class name, ID name can be omitted. Space is required before and after.
+                             Use P tag with ':' in front of {} in text
+                             ..abc:{text} => <p class="abc"> text </p>
 ```
 ### Block
 ```
-... class name {          // div class = class name, if you omit the class name, it will be "indent" class
+...ClassName{             // div class=ClassName, if you omit the class name, it will be "indent" class
 Text                      // Add! Before the curly braces to automatically convert line breaks in the text to <br> tags.
-} ...                     // ex. ...! {Line break → <br> Tag automatic conversion}
+} ...                     // ex. ...!{ Line break Text  → <br> Tag automatic conversion}
 ```
 ### Code
 ```
-```Class name            // pre class =" class name ", if you omit the class name, it will be" code "class
+```ClassName              // pre class="ClassName ", if you omit the class name, it will be "code" class.
   source-code
-```                      // fin 
+```                      // pre-terminate
 ```
 "Code, indent, quote" is defined in the standard style for the class name.  
 You can use "~~~" or "^^^" instead of "```" in the pre element, in which case the abbreviated class name is indent.
   
 ### Checkbox
 ```
-[Checked] {Label name}    // Blank bracket if checked is FALSE (empty string, 0, f, false)
+[Checked]{Labelname}      // Blank bracket if checked is FALSE (empty string, 0, f, false)
                           // Otherwise, display with [X]
 ```
 
