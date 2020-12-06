@@ -67,7 +67,7 @@ $varname => Value                  Assigns a value to a local variable that is v
   ]
 }
 </pre>
-* Markdown Syntax is [Here](../../wiki/Markdown).  
+* Markdown Syntax is [[Markdown]].  
   
   Use the switch section (? Symbol) to toggle the tag output depending on the particular variable or data.
 <pre>
