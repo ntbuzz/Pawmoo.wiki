@@ -18,8 +18,8 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
 ![ALT-text](URL)    // Image link to URL
                        The following are original specifications
                        You can specify a specific path by adding: or! To the first character of the URL.
-                        : Top folder
-                        ! App top folder
+                        : Framework Top folder
+                        ! Framework Application top folder
                          You can specify the width and height by following: immediately after the ALT text.
                           ![ALT-Text:image-width,image-Height](URL)
 
