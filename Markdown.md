@@ -14,14 +14,14 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
 
 ## Basic syntax
 ```
-[Text] (URL)          // Hyperlink  
-! [ALT text] (URL)    // Image link to URL
-                         The following are original specifications
-                         You can specify a specific path by adding: or! To the first character of the URL.
-                          : Top folder
-                          ! App top folder
+[Text](URL)         // Hyperlink  
+![ALT-text](URL)    // Image link to URL
+                       The following are original specifications
+                       You can specify a specific path by adding: or! To the first character of the URL.
+                        : Top folder
+                        ! App top folder
                          You can specify the width and height by following: immediately after the ALT text.
-                          ! [ALT Text: Width, Height] (URL)
+                          ![ALT-Text:image-width,image-Height](URL)
 
 --- | ___ | *** // Horizon <hr>
 
@@ -32,14 +32,14 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
 ##### Headline              | heading5 \<h5>|
 ###### Headline             | heading6 \<h6>|
 
-** Emphasis **             // Emphasis (strong)
-__Emphasis __              // Emphasis (em)
- * Italic *                // Italic (font-style: italic)
---Cancellation line--      // Cancellation line (del)
- _ Underline _             // Underline (text-decolration: underline)
+**Emphasis**              // Emphasis (strong)
+__Emphasis__              // Emphasis (em)
+ *Italic*                 // Italic (font-style: italic)
+--Cancellationline--      // Cancellation line (del)
+ _Underline_              // Underline (text-decolration: underline)
 
---Item 1                   // List (UL-LI)
---Item 2
+-- Item 1                   // List (UL-LI)
+-- Item 2
 
 1. Item 1                  // Number list (OL-LI)
 1. Item 2
