@@ -90,7 +90,7 @@ Text                      // Add! Before the curly braces to automatically conve
 "Code, indent, quote" is defined in the standard style for the class name.  
 You can use "~~~" or "^^^" instead of "```" in the pre element, in which case the abbreviated class name is indent.
   
-### Checkbox
+### Checkbox view
 ```
 [Checked]{Labelname}      // Blank bracket if checked is FALSE (empty string, 0, f, false)
                           // Otherwise, display with [X]
