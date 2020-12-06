@@ -81,12 +81,12 @@ Text                      // Add! Before the curly braces to automatically conve
 ```
 ### Code
 ```
-` ``Class name            // pre class =" class name ", if you omit the class name, it will be" code "class
+```Class name            // pre class =" class name ", if you omit the class name, it will be" code "class
   source-code
-` ``
+```                      // fin 
 ```
 "Code, indent, quote" is defined in the standard style for the class name.  
-You can use "~~~" or "^^^" instead of "` `" in the pre element, in which case the abbreviated class name is indent.
+You can use "~~~" or "^^^" instead of "```" in the pre element, in which case the abbreviated class name is indent.
   
 ### Checkbox
 ```
