@@ -23,12 +23,12 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
 
   --- | ___ | *** // Horizon <hr>
 
-  #Heading // Heading 1 <h1>
-  ## Heading // Heading 2 <h2>
-  ### Heading // Heading 3 <h3>
-  #### Heading // Heading 4 <h4>
-  ##### Heading // Heading 5 <h5>
-  ###### Heading // Heading 6 <h6>
+ # Headline                  | heading1 \<h1>|
+ ## Headline                 | heading2 \<h2>|
+ ### Headline                | heading3 \<h3>|
+ #### Headline               | heading4 \<h4>|
+ ##### Headline              | heading5 \<h5>|
+ ###### Headline             | heading6 \<h6>|
 
   ** Emphasis ** // Emphasis (strong)
   __Emphasis __ // Emphasis (em)
