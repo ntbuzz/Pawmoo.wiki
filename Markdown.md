@@ -23,7 +23,7 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
                          You can specify the width and height by following: immediately after the ALT text.
                           ![ALT-Text:image-width,image-Height](URL)
 
---- | ___ | *** // Horizon <hr>
+--- | ___ | ***             // Horizon <hr>
 
 # Headline                  | heading1 \<h1>|
 ## Headline                 | heading2 \<h2>|
