@@ -98,16 +98,18 @@ You can use "~~~" or "^^^" instead of "```" in the pre element, in which case th
 
 ### Foam parts
 ```
-^ .class # id [name] @ {checkval: val1 = item1: val2 = item2 :: val3 = item3} // Check item of radio button checkval = val, insert line break (<br>) for empty item
-^ .class # id [name]: {val1 = item1: checked}     // checkbox button: Check if checked is not FALSE judgment
-^ .class # id [name] = {textvalue: size}          // text box
-^ .class # id [name]! {textvalue: col, row}       // textarea
+^.class#id[name]@{checkval:val1=item1,val2=item2,, val3=item3} // Radio item, checkval = val, insert line break (<br>) for empty item
+^.class#id[name]:{val1=item1:checked}       // Ceckbox Item: Check if checked is not FALSE judgment
+^.class#id[name]={textvalue:size}           // Text box
+^.class#id[name]!{textvalue:col,row}        // Textarea
 ```
 Escape'\}' if item or textvalue contains'}'.  
 
 ### Define List
 ```
-: Title (DT)
-Body (DD)
-\ n \ n                                           // End with two consecutive line breaks
+:Title1 (DT)
+Body1 (DD)
+:Title2 (DT)
+Body2 (DD)
+\n\n                                           // End with two consecutive line breaks
 ```
