@@ -57,7 +57,7 @@ $varname => Value                  Assigns a value to a local variable that is v
                                           In the case of a single tag, the following format can also be used as an abbreviation
                                           %link_str => href
 +inline . SecName => [ ... ] Inline layout section definition. Can be reused by calling a template                  
-+markdown => Text Outputs a formatted Text as a simple markdown .                         
++markdown => Text Outputs a formatted Text as a simple markdown(*).  
                                           If a class attribute is specified, it will be the markdown class name.
                                           If Text is passed as an array, treat each element as Text combined with a line break
 +recordset => [ Section ] Repeat Section for each record read                    
@@ -67,7 +67,8 @@ $varname => Value                  Assigns a value to a local variable that is v
   ]
 }
 </pre>
- 
+* Markdown Syntax is [Here](../../wiki/Markdown).  
+  
   Use the switch section (? Symbol) to toggle the tag output depending on the particular variable or data.
 <pre>
   Switch section : =  
