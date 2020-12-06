@@ -12,42 +12,42 @@ If you want to escape markdown or HTML tag characters. Prepend a backslash (\).
 
 ## Basic syntax
 ```
-  [Text] (URL) // Hyperlink  
-  ! [ALT text] (URL) // Image link to URL
-                              The following are original specifications
-                              You can specify a specific path by adding: or! To the first character of the URL.
-                              : Top folder
-                              ! App top folder
-                              You can specify the width and height by following: immediately after the ALT text.
-                              ! [ALT Text: Width, Height] (URL)
+[Text] (URL)          // Hyperlink  
+! [ALT text] (URL)    // Image link to URL
+                         The following are original specifications
+                         You can specify a specific path by adding: or! To the first character of the URL.
+                          : Top folder
+                          ! App top folder
+                         You can specify the width and height by following: immediately after the ALT text.
+                          ! [ALT Text: Width, Height] (URL)
 
-  --- | ___ | *** // Horizon <hr>
+--- | ___ | *** // Horizon <hr>
 
- # Headline                  | heading1 \<h1>|
- ## Headline                 | heading2 \<h2>|
- ### Headline                | heading3 \<h3>|
- #### Headline               | heading4 \<h4>|
- ##### Headline              | heading5 \<h5>|
- ###### Headline             | heading6 \<h6>|
+# Headline                  | heading1 \<h1>|
+## Headline                 | heading2 \<h2>|
+### Headline                | heading3 \<h3>|
+#### Headline               | heading4 \<h4>|
+##### Headline              | heading5 \<h5>|
+###### Headline             | heading6 \<h6>|
 
-  ** Emphasis **             // Emphasis (strong)
-  __Emphasis __              // Emphasis (em)
-   * Italic *                // Italic (font-style: italic)
-  --Cancellation line--      // Cancellation line (del)
-   _ Underline _             // Underline (text-decolration: underline)
+** Emphasis **             // Emphasis (strong)
+__Emphasis __              // Emphasis (em)
+ * Italic *                // Italic (font-style: italic)
+--Cancellation line--      // Cancellation line (del)
+ _ Underline _             // Underline (text-decolration: underline)
 
-  --Item 1                   // List (UL-LI)
-  --Item 2
+--Item 1                   // List (UL-LI)
+--Item 2
 
-  1. Item 1                  // Number list (OL-LI)
-  1. Item 2
+1. Item 1                  // Number list (OL-LI)
+1. Item 2
 
- > Quote                    // Quote (blockquote)
- >> Quote nesting
+> Quote                    // Quote (blockquote)
+>> Quote nesting
 ```
 
-  Two blanks at the end of the line // Line break <br>
-    Or one double-byte space.
+Two blanks at the end of the line, Line break <br>   
+Or one double-byte space.
 
 ## Extended syntax
   
