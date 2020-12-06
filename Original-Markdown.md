@@ -62,10 +62,10 @@ Or one double-byte space.
 Immediately after the attribute character in the table cell, ^, @ and. If you continue with, you can add multiple matrices (rowspan / colspan) and class name attributes.  
 Also, if you specify #numerical value, you can specify the column width (width) with the style attribute, so you can save the trouble of creating a class that specifies the column width.  
 ```
-|: .abc data |          // Immerse the class name abc in the TH tag
-| = @@@ Data |          // Center the TD tag and concatenate 3 columns (as many as @) (COLSPAN = 3)
-| = ^^^ Data |          // Center the TD tag and concatenate 3 rows (as many as ^) (ROWSPAN = 3)
-|: = # 80 Data |        // Center the TH tag and set the column width to 80px (style = width: 80px;).
+|:.abc data |        // Immerse the class name abc in the TH tag
+|=@@@  Data |        // Center the TD tag and concatenate 3 columns (as many as @) (COLSPAN = 3)
+|=^^^  Data |        // Center the TD tag and concatenate 3 rows (as many as ^) (ROWSPAN = 3)
+|:=#80 Data |        // Center the TH tag and set the column width to 80px (style = width: 80px;).
 ```
 ### Element
 ```
