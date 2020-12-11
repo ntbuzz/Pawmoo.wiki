@@ -2,6 +2,64 @@
 
 This page is being edited.  
 
+## SECTION TEMPLATE SYNTAX BNF(?)
+```
+section:
+    token
+
+token:
+    tag-token           have array or scalar
+    command-token       habe array or scalar
+    set-variable        have array or scalar
+    text                numeric-key scalar
+
+set-variable:
+    $name => value
+    $name => [
+        value
+        ...
+    ]
+
+tag-token:
+    tag_identifier => value
+    tag_identifier => [
+        attr-name => value          scalar-value
+        attr-name => [              array value list
+            value
+            ....
+        ]
+        innerText                   scalar value without ARRAY-KEY
+        [ section ]                 array value without ARRAY-KEY
+        token                       token for sub-section
+    ]
+
+tag-identifier:
+    tag.name#name:digit[name](value){element}    Only 'tag' must be last char will priod(.)
+
+command-token:
+    command-identifier => value
+    command-identifier => [
+        value
+        identifier => value
+        identifier => [
+            value
+            ...
+        ]
+        token                       token for sub-section
+    ]
+
+command-identifier:
+    &       Helper
+    *       Comment
+    @       Template
+    -       Single
+    +       Built-In command
+    <       HTML
+    ?       Switch SECTION
+    %       Hyper-Link
+    -       single-repeat tag (for <meta>)
+```
+
 ■ Screen layout template (*. Tpl )   
 <pre>
 Section = { *** Tag section definition ***                                  
