@@ -98,8 +98,8 @@ You can use "~~~" or "^^^" instead of "```" in the pre element, in which case th
 
 ### Foam parts
 ```
-^[name]@{checkval:val1=item1,val2=item2,, val3=item3} // Radio item, checkval = val, insert line break (<br>) for empty item
-^[name]:{val1=item1:checked}       // Ceckbox Item: Check if checked is not FALSE judgment
+^[name]@{checkval:item1=val1,item2=val2,, item3=val3} // Radio item, checkval = val, insert line break (<br>) for empty item
+^[name]:{item1=val1:checked}       // Ceckbox Item: Check if checked is not FALSE judgment
 ^[name]={textvalue:size}           // Text box
 ^[name]!{textvalue:col,row}        // Textarea
 ```
