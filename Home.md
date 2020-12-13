@@ -52,12 +52,29 @@ command-identifier:
     &       Helper
     *       Comment
     @       Template
-    -       Single
     +       Built-In command
     <       HTML
     ?       Switch SECTION
     %       Hyper-Link
     -       single-repeat tag (for <meta>)
+
+Built-In Command:
+  +Setvar         Set Variable in Template GLOBAL
+  +include        Include JS and CSS files   
+  +echo           Value as it is output a list of, ignore even if you specify the key name   
+  +style          Value to output a list of as a style sheet   
+  +jquery         Value the list of JQuery to output as a function   
+  +img            Image Tag output
+  +ul/ol          UL/OL tag dedicated list output, scalar elements can be output as list items 
+  +select         Output dedicated to SELECT tag  
+  +table          Output dedicated to TABLE tag 
+  +radio          INPUT RADIO tag dedicated list output
+  +checkbox       INPUT CHECKBOX tag dedicated list output,allow in two-fomart
+  +dl             DL list of tag-only output
+  +inline.SecName Inline layout section definition. Can be reused by calling a template
+  +markdown       Text Outputs a formatted Text as a simple markdown. 
+  +recordset      Repeat Section for each record read
+  +tabset         Tabset output using <ul> tag 
 ```
 
 ■ Screen layout template (*. Tpl )   
