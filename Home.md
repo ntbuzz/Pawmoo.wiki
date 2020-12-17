@@ -2,7 +2,7 @@
 
 This page is being edited.  
 
-## SECTION TEMPLATE SYNTAX BNF(?)
+## Section Statement Syntax BNF(?)
 ```
 section:
     token
