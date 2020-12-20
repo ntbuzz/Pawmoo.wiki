@@ -21,7 +21,7 @@ set-variable:
     ]
 
 tag-token:
-    tag_identifier => value
+    tag_identifier => value         'value' is tag inner-text
     tag_identifier => [
         attr-name:attr-value        scalar value in ':' separated
         attr-name => value          scalar-value with attribute-name key
