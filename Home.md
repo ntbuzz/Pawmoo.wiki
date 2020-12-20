@@ -23,7 +23,8 @@ set-variable:
 tag-token:
     tag_identifier => value
     tag_identifier => [
-        attr-name => value          scalar-value
+        attr-name:attr-value        scalar value in ':' separated
+        attr-name => value          scalar-value with attribute-name key
         attr-name => [              array value list
             value
             ....
