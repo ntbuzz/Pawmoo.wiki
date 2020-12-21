@@ -59,6 +59,13 @@ command-identifier:
     %       Hyper-Link
     -       single-repeat tag (for <meta>)
 
+Switch SECTION:
+   ?"Judgment-value" => [  
+    ''   => [ Section ]            // Execute when empty value
+    '*'  => [ Section ]            // Execute when contains some value
+    Compare-String => [ Section ]  // Execute when equal to
+  ]
+
 Built-In Command:
   +setvar         Set Variable in Template GLOBAL
   +include        Include JS and CSS files   
