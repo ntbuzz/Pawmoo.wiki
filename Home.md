@@ -50,17 +50,17 @@ command-token:
     ]
 
 command-identifier:
-    &       Helper
+    &       Helper method call
     *       Comment
-    @       Template
+    @       Template file import
     +       Built-In command
-    <       HTML
+    <       HTML tag direct
     ?       Switch SECTION
     %       Hyper-Link
     -       single-repeat tag (for <meta>)
 
 Built-In Command:
-  +Setvar         Set Variable in Template GLOBAL
+  +setvar         Set Variable in Template GLOBAL
   +include        Include JS and CSS files   
   +echo           Value as it is output a list of, ignore even if you specify the key name   
   +style          Value to output a list of as a style sheet   
@@ -79,6 +79,7 @@ Built-In Command:
 ```
 
 ■ Screen layout template (*. Tpl )   
+The following description must be rewritten.... :-(
 <pre>
 Section = { *** Tag section definition ***                                  
 @XXXXX => [ key => Value ]          External template call, array is passed as a variable, call without arguments unless it is an associative array                  
