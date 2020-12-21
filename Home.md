@@ -87,8 +87,9 @@ Built-In Command:
 (*) Markdown Syntax is See [[Markdown]] Page.  
 
 
-■ Screen layout template (*. Tpl )   
 The following description must be rewritten.... :-(
+
+■ Screen layout template (*. Tpl )   
 <pre>
 Section = { *** Tag section definition ***                                  
 @XXXXX => [ key => Value ]          External template call, array is passed as a variable, call without arguments unless it is an associative array                  
