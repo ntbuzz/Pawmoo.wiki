@@ -80,10 +80,12 @@ Built-In Command:
   +checkbox       INPUT CHECKBOX tag dedicated list output,allow in two-fomart
   +dl             DL list of tag-only output
   +inline.SecName Inline layout section definition. Can be reused by calling a template
-  +markdown       Text Outputs a formatted Text as a simple markdown. 
+  +markdown       Text Outputs a formatted Text as a simple markdown. (*)
   +recordset      Repeat Section for each record read
   +tabset         Tabset output using <ul> tag 
 ```
+(*) Markdown Syntax is See [[Markdown]] Page.  
+
 
 ■ Screen layout template (*. Tpl )   
 The following description must be rewritten.... :-(
@@ -151,17 +153,5 @@ $varname => Value                  Assigns a value to a local variable that is v
   ]
 }
 </pre>
-* Markdown Syntax is See [[Markdown]] Page.  
   
-  Use the switch section (? Symbol) to toggle the tag output depending on the particular variable or data.
-<pre>
-  Switch section : =  
-    ?"Judgment value" => [  
-      '' => [ Section ] // Execute Section when <judgment value> is empty             
-      '*' => [ Section ] // Execute Section when <judgment value> contains some value            
-      (Compare String) => [ Section ] // Execute Section when <judgment value> is equal to <comparison value>       
-    ]
-</pre>
-  If none of the judgment conditions are met, nothing is executed.
- 
   *.tpl The View from rebuilding the array in, will be tag output by the section processing.
