@@ -135,16 +135,6 @@ The following description must be rewritten.... :-(
 
 ■ Screen layout template (*. Tpl )   
 <pre>
-Section = { *** Tag section definition ***                                  
-@XXXXX => [ key => Value ]          External template call, array is passed as a variable, call without arguments unless it is an associative array                  
-                                    Names starting with a dot (.) Refer to the inline section name first, and if undefined, refer to an external file
-&FUNCS => [ key => value ]          Helper method call, pass as an argument when making an associative array, but call without argument in the case of scalar definition               
-*Comment                            Comment tag output                                
-&lt;HTML-TAG&gt;                    HTML as it is output as a tag
-Text                                Outputs scalar text without a key name as it is                                    
--TAGS.XXXX#DDDD => [Attr => Value, ..] Class name, a single tag output of with attributes other than the ID name, having no key name will be ignored
-TAGS.XXXX#DDDD => [Section]         Tag output with class name (XXXX) and ID name (DDDD), if array is defined in child element, it will be processed as a subsection
-$varname => Value                  Assigns a value to a local variable that is valid only within the subsection
 // The following is a command for tag processing
 +Setvar => Define global variables in the [ varname => value , ...] section. If there is a variable with the same name, it will be replaced      
 +include => [ value , ... ]        Include JS and CSS files   
