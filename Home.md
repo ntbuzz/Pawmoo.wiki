@@ -85,7 +85,7 @@ Template file:
     @Template  => [                     // argument will be Local Variable.
         key => Value                    // The template variable that references Value is ${key}.
     ]
-    @.Template                          // inline-template or external template, inline-template defined by +inline command.
+    @.Template                          // inline-template or external template.
 
 Helper Method Call:
     &MethodName                         // no argument
