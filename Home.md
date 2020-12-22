@@ -129,63 +129,137 @@ built-in command:
 ```
 (*) Markdown Syntax is See [[Markdown]] Page.  
 
+### Built-In command specification.
+```
+built-in command:
+    +setvar                             // Set Variable in Template GLOBAL
+        +setvar => [
+            varname => value            // Template GLOBAL variable that references Value is ${varname}.
+            ...
+            ]
 
-The following description must be rewritten.... :-(
+    +include                            // Include JS and CSS files
+        +include => [
+            filename                    // Include tags are automatically identified by extension.
+            ...
+        ]
 
-■ Screen layout template (*. Tpl )   
-<pre>
-// The following is a command for tag processing
-+Setvar => Define global variables in the [ varname => value , ...] section. If there is a variable with the same name, it will be replaced      
-+include => [ value , ... ]        Include JS and CSS files   
-+echo => [ Value , ... ]           Value as it is output a list of, ignore even if you specify the key name   
-+style => [ Value , ... ]          Value to output a list of as a style sheet   
-+jquery => [ Value , ... ]         Value the list of JQuery to output as a function   
-+img => [ attr => value , src ]    If you do not specify attributes other than the simple output format of the image tag, class , id , you can define it with a scalar value.  
-+img => src
-+ul/ol => [ attr => value , items ]      UL / OL tag dedicated list output, scalar elements can be output as list items 
-        items : = List items consist of the following elements                          
-          List - Item , scalar elements: simple list item                        
-          [ List - Section ], array elements: Section item           　    
-          . XXXX #DDDD => [list-section] List section item with class name (XXXX), ID name (DDDD)
-+select => [ List output dedicated to                             SELECT tag  
-    selected_key = > [ Associative key is the item name to be initially selected                      
-      option_text => value                  Select text / value pair list
-      ... ]   
-+table => [ Output dedicated to                              TABLE tag 
-        [                                  TR array, class / ID usable attributes ( Ex : . Item #Id => [...])   
-          Th => TEXT | [ TH - CELL ]           TH header cell, use a section command when the elements to an array  
-          . Td_attr => [ TD - CELL ] | [ TD - CELL ]   TD cell, if you specify the key name class / ID can be added attributes  
-        ] ... ]  
-+radio => [ attr => value , items ]      INPUT RADIO tag dedicated list output, scalar elements can be output as list items 
-        items : = List items consist of the following elements                            
-          Checked - Option - Value => same value as the key name is the default selection element           
-            [ option => value ... ] Select text / value pair list            
-+checkbox => [   Check - Items ] check box, 2 one of the formats are available            
-      FORMAT - I : In a single check box name to specify the attributes                             
-        name=TEXT
-        @Value => TEXT  [ STR => value ]
-      FORMAT - II : When outputting collectively a plurality of check boxes name associative array that is an attribute to the key                          
-        name1 => [ @value1=>TEXT [ STR1 => value1 ] ]
-        name2 => [ @value2=>TEXT [ STR2 => value2 ] ]
-+dl => [ Attr => Value , [ Items ] ]    DL list of tag-only output, Attr => Value is DL become the attributes of the tag    
-      items : = List items consist of the following elements                            
-          Inner - Text , anonymous Keith color elements:　DT inner text of the tag                       
-          attr => value ,                     DT tag attributes
-          [ List - Section ], anonymous key array elements:　DD elements of the section item           　    
-          . XXXX #DDDD => [list-section] Section item with class name (XXXX) and ID name (DDDD) added to the DD attribute
-%Link => [ link_str => href , ... ] hyperlink link_str to href set up a link, Helper -> ALink calling the         
-                                          In the case of a single tag, the following format can also be used as an abbreviation
-                                          %link_str => href
-+inline . SecName => [ ... ] Inline layout section definition. Can be reused by calling a template                  
-+markdown => Text Outputs a formatted Text as a simple markdown(*).  
-                                          If a class attribute is specified, it will be the markdown class name.
-                                          If Text is passed as an array, treat each element as Text combined with a line break
-+recordset => [ Section ] Repeat Section for each record read                    
-+tabset => [ Tabset output using                             ul tag 
-      Title1 => [ Section ] in the template Tabset . Css tab control display by reading the                   
-      ... If the tab own processing at the time of switching is required, the template Tabset . Js read                                 
-  ]
-}
-</pre>
-  
-  *.tpl The View from rebuilding the array in, will be tag output by the section processing.
+    +echo                               // echo messages.
+        +echo => Message
+        +echo => [                      // The array outputs only the values concatenated.
+            Message
+            ...
+        ]
+
+    +style                              // output <style>...</style>
+        +style => [
+            value                       // The elements values will be concatenated strings.
+            ...
+        ]
+
+    +jquery                             // Output JQuery function
+        +jquery => [                    // <script> $(function() { ... }); </script>
+            value
+            ...
+        ]
+
+    +img                                // Image Tag output,allowed to add tag attributes to the command name.
+        +img => URL                     // ex:  +img.class#id => URL
+        +img => [
+            attribule => value          // When the attribute is not included in the tag.
+            URL
+        ]
+
+    +ul/ol                              // UL/OL tag dedicated list output
+        +ul/ol => [
+            attr => value               // ul/ol tag attribute
+            list-text                   // scalar: <li> list-text </li>
+            .XXX#DDD => [               // LI tag with attributem, it can be omitted.
+                section                 // LI tag inner section.
+            ]
+            ...
+        ]
+
+    +dl                                 // DL list of tag-only output
+        +dl => [
+            attr => value               // dl tag attribute
+            [   dt-texxt                // scalar: DT tag innerText
+                dt-attr => value        // DT tag attribute
+                .XXX#DDD => [           // DD tag with class/id attribute, it can be omitted.
+                    dd-attr => value    // DD tag attribute
+                    [ section  ]        // DD section
+                ] 
+            ]
+        ]
+
+    +select                             // Output dedicated to SELECT tag  
+        +select => [
+            selected_key = > [          // default selected item value
+                option_text => value    // option tag text,and value
+                ...
+            ]
+        ]
+
+    +table                              // Output dedicated to TABLE tag 
+        +table => [
+            .XXX#DDD => [               // TR tag with attribute
+                th => TEXT              // TH cell, TEXT willbe innerText
+                th => [ section ]       // TH cell with section
+                [ section ]             // empty key will be TD cell secion
+                .td_attr => [ section ] // or attribute only too.
+            ]
+            ...                         // repeat TR section
+        ]
+
+    +radio                              // INPUT RADIO tag dedicated list output
+        +radio[name] => [               // radio button group-name
+            attr => value               // other attribute
+            checked-value => [          // same value as checked-value is checked.
+                text => value           // radio button with text displayed.
+                ...
+            ]
+        ]
+
+    +checkbox                           // INPUT CHECKBOX tag dedicated list output,allow in two-fomart
+        FORMAT-I:                       // tag with name attribute,or name attribute element
+        +checkbox[name] => [
+            { name=TEXT }               // if tag identigier name attribute nothing.
+            @Value => TEXT              // display checkbox TEXT,and when checked-value Value
+            [ STR => value ]            // compare STR and value, same as CHECKED
+        ]
+        FORMAT-II:                      // tag without name attribute, name is elements key
+        +checkbox => [
+            name1 => [                  // first checkbox-item, Other attributes are the same as FORMAT-I.
+                @Value1=>TEXT
+                [ STR1 => value1 ]
+            ]
+            name2 => ...                // seconde element, ...
+        ]
+
+    +inline                             // Inline layout section definition. Can be reused by calling a template
+        +inline.SecName => [            // Secname will be Template Name, using as @.SecName
+            section
+        ]
+
+    +markdown                           // Text Outputs a formatted Text as a simple markdown. (*)
+        +markdown => Text               // Convert to Markdown text to HTML
+        +markdown.my_markdown => Text   // with markdown block class is 'my_markdown'
+
+    +recordset                          // Repeat Section for each record read
+        +recordset => [ Section ]       // repeat each $Records[] in Model class, record data will be $RecData
+        +recordset[:PropName] => [      // repeat as Model class property 'PropName'
+            Section                     //   for example, [:Select] is $Model->Select throw in $RecData
+        ]
+
+    +tabset                             // Tabset output using <ul> tag 
+        +tabset => [
+            Title1 => [ Section ]      // Title1 will be selection Tab text, and Section is TabContents
+            ...                        // this command need 'tabset.js', or implement yourself.
+        ]
+
+    +floatwin                          // for floatWindow simple description command
+        +floatwin.class#id => [
+            Window-Title               // Tilte bar text
+            [ Section ]                // Window Contents
+        ]
+```
