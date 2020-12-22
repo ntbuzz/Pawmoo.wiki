@@ -21,23 +21,26 @@ set-variable:
     ]
 
 tag-token:
-    tag_identifier => value         'value' is tag inner-text
+    tag_identifier => value
     tag_identifier => [
-        attr-name:attr-value        scalar value in ':' separated
-        attr-name => value          scalar-value with attribute-name key
+    	attr-name:attr-value		scalar value in ':' separated
+        attr-name => value          scalar-value
         attr-name => [              array value list
             value
             ....
         ]
         innerText                   scalar value without ARRAY-KEY
         [ section ]                 array value without ARRAY-KEY
-        token                       token for sub-section
+        section                     for sub-section
     ]
+
+attr-name:
+    Alphabet Only character string.
 
 tag-identifier:
     tag.name#name:digit[name](value){element}    Only 'tag' must be last char will priod(.)
 
-command-token:
+command-token:                      Elements are interpreted differently for each command.
     command-identifier => value
     command-identifier => [
         value
@@ -46,43 +49,84 @@ command-token:
             value
             ...
         ]
-        token                       token for sub-section
+        section                     for sub-section
     ]
 
 command-identifier:
-    &       Helper method call
+    <       HTML tag direct
     *       Comment
     @       Template file import
-    +       Built-In command
-    <       HTML tag direct
-    ?       Switch SECTION
+    &       Helper method call
+    -       single-repeat tag (for <meta>,etc...)
     %       Hyper-Link
-    -       single-repeat tag (for <meta>)
+    ?       Switch SECTION
+    +       Built-In command
 
 Switch SECTION:
-   ?"Judgment-value" => [  
-    ''   => [ Section ]            // Execute when empty value
-    '*'  => [ Section ]            // Execute when contains some value
-    Compare-String => [ Section ]  // Execute when equal to
-  ]
+    ?"Judgment-value" => [  
+        ''   => [ Section ]            // Execute when empty value
+        '*'  => [ Section ]            // Execute when contains some value
+        Compare-String => [ Section ]  // Execute when equal to
+    ]
+    ?&Helper-Method                    // Helper method must return the SECTION format.
 
-Built-In Command:
-  +setvar         Set Variable in Template GLOBAL
-  +include        Include JS and CSS files   
-  +echo           Value as it is output a list of, ignore even if you specify the key name   
-  +style          Value to output a list of as a style sheet   
-  +jquery         Value the list of JQuery to output as a function   
-  +img            Image Tag output
-  +ul/ol          UL/OL tag dedicated list output, scalar elements can be output as list items 
-  +select         Output dedicated to SELECT tag  
-  +table          Output dedicated to TABLE tag 
-  +radio          INPUT RADIO tag dedicated list output
-  +checkbox       INPUT CHECKBOX tag dedicated list output,allow in two-fomart
-  +dl             DL list of tag-only output
-  +inline.SecName Inline layout section definition. Can be reused by calling a template
-  +markdown       Text Outputs a formatted Text as a simple markdown. (*)
-  +recordset      Repeat Section for each record read
-  +tabset         Tabset output using <ul> tag 
+HTML tag direct:
+    <HTML text >                        // normal HTML definition.
+
+Comment:
+    *message
+    * => [                              // Array elements will be concatenate strings.
+        message
+        ...
+    ]
+
+Template file:
+    @Template                           // no enviroment variable
+    @Template  => [                     // argument will be Local Variable.
+        key => Value                    // The template variable that references Value is ${key}.
+    ]
+    @.Template                          // inline-template or external template, inline-template defined by +inline command.
+
+Helper Method Call:
+    &MethodName                         // no argument
+    &MethoName => [                     // argument will be key-array
+        key => value                    // To refer 'value', $argv['key']
+    ]
+
+Single-Repeat Tag:
+    -tag_identifier                     // HTML single Tag output, ex. <BR>,...
+    -tag_identifier => [                // 
+        common-attribute                // The same attribute for each element.
+        [ additinal-attribute ]         // Attributes specific to repeat tags.
+        ...
+    ]
+
+Hyper-Link:
+    %link => [                          // array will be multi HyperLink elements.
+        innerText => URL
+        ...
+    ]
+    %innerText => URL
+
+built-in command:
+    +setvar
+    +include
+    +echo
+    +style
+    +jquery
+    +img
+    +ul
+    +ol
+    +dl
+    +select
+    +table
+    +radio
+    +checkbox
+    +inline.SecName
+    +markdown
+    +recordset
+    +tabset
+    +floatwin
 ```
 (*) Markdown Syntax is See [[Markdown]] Page.  
 
