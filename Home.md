@@ -109,24 +109,23 @@ Hyper-Link:
     %innerText => URL
 
 built-in command:
-    +setvar
-    +include
-    +echo
-    +style
-    +jquery
-    +img
-    +ul
-    +ol
-    +dl
-    +select
-    +table
-    +radio
-    +checkbox
-    +inline.SecName
-    +markdown
-    +recordset
-    +tabset
-    +floatwin
+    +setvar         Set Variable in Template GLOBAL
+    +include        Include JS and CSS files   
+    +echo           Value as it is output a list of, ignore even if you specify the key name   
+    +style          Value to output a list of as a style sheet   
+    +jquery         Value the list of JQuery to output as a function   
+    +img            Image Tag output
+    +ul/ol          UL/OL tag dedicated list output, scalar elements can be output as list items 
+    +dl             DL list of tag-only output
+    +select         Output dedicated to SELECT tag  
+    +table          Output dedicated to TABLE tag 
+    +radio          INPUT RADIO tag dedicated list output
+    +checkbox       INPUT CHECKBOX tag dedicated list output,allow in two-fomart
+    +inline.SecName Inline layout section definition. Can be reused by calling a template
+    +markdown       Text Outputs a formatted Text as a simple markdown. (*)
+    +recordset      Repeat Section for each record read
+    +tabset         Tabset output using <ul> tag 
+    +floatwin       for floatWindow simple description command
 ```
 (*) Markdown Syntax is See [[Markdown]] Page.  
 
